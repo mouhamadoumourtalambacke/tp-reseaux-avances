@@ -1,0 +1,36 @@
+acl "lan" {
+    127.0.0.1;
+    192.168.4.0/24;
+};
+
+options {
+    directory "/var/cache/bind";
+    listen-on { 127.0.0.1; 192.168.4.11; };
+    listen-on-v6 { none; };
+    allow-query { lan; };
+    recursion yes;
+    allow-recursion { lan; };
+    forwarders { 8.8.8.8; 1.1.1.1; };
+    forward only;
+    dnssec-validation auto;
+    version "non disponible";
+    hostname none;
+    server-id none;
+};
+include "/etc/bind/groupe4-xfer.key";
+
+server 192.168.4.10 {
+    keys { groupe4-xfer; };
+};
+
+zone "groupe4.lab" {
+    type secondary;
+    primaries { 192.168.4.10; };
+    file "/var/cache/bind/db.groupe4.lab";
+};
+
+zone "4.168.192.in-addr.arpa" {
+    type secondary;
+    primaries { 192.168.4.10; };
+    file "/var/cache/bind/db.192.168.4";
+};

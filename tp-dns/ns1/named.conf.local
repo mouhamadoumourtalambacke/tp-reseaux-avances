@@ -1,0 +1,21 @@
+include "/etc/bind/groupe4-xfer.key";
+
+server 192.168.4.11 {
+    keys { groupe4-xfer; };
+};
+
+zone "groupe4.lab" {
+    type primary;
+    file "/etc/bind/zones/db.groupe4.lab";
+    allow-transfer { key groupe4-xfer; };
+    also-notify { 192.168.4.11; };
+    notify yes;
+};
+
+zone "4.168.192.in-addr.arpa" {
+    type primary;
+    file "/etc/bind/zones/db.192.168.4";
+    allow-transfer { key groupe4-xfer; };
+    also-notify { 192.168.4.11; };
+    notify yes;
+};

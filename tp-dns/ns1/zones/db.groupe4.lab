@@ -1,0 +1,22 @@
+$TTL 86400
+@   IN  SOA ns1.groupe4.lab. admin.groupe4.lab. (
+        2026121602 ; Serial AAAAMMJJNN
+        3600       ; Refresh
+        900        ; Retry
+        604800     ; Expire
+        86400 )    ; Negative cache TTL
+
+@        IN  NS    ns1.groupe4.lab.
+@        IN  NS    ns2.groupe4.lab.
+@        IN  MX 10 srv-web.groupe4.lab.
+@        IN  TXT   "TP DNS groupe 4 - Gningue et Mbacke - L3 GLSI ESP"
+
+dhcp     IN  A     192.168.4.5
+ns1      IN  A     192.168.4.10
+ns2      IN  A     192.168.4.11
+srv-web  IN  A     192.168.4.20
+client1  IN  A     192.168.4.50
+
+ssh      IN  CNAME srv-web
+novnc    IN  CNAME srv-web
+www      IN  CNAME srv-web
