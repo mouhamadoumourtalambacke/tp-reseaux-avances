@@ -197,7 +197,7 @@ Jusqu'ici, Kea range les baux dans un fichier texte. Une base de données est pl
 | **Commande (dans le client mariadb)**                      | **Explication**                                                                                                                               |
 |------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | CREATE DATABASE kea;                                       | Crée la base qui contiendra les tables de Kea.                                                                                                |
-| CREATE USER 'kea'@'localhost' ; IDENTIFIED BY 'Passer123'; | Crée l'utilisateur kea, qui ne peut se connecter que depuis la machine elle-même. Le mot de passe est un mot de passe de test du laboratoire. |
+| CREATE USER 'kea'@'localhost' ; IDENTIFIED BY '********'; | Crée l'utilisateur kea, qui ne peut se connecter que depuis la machine elle-même. Le mot de passe est un mot de passe de test du laboratoire. |
 | GRANT ALL PRIVILEGES ON kea.\* TO 'kea'@'localhost';       | Lui donne tous les droits sur la base kea, et seulement sur elle.                                                                             |
 | FLUSH PRIVILEGES;                                          | Applique les droits tout de suite.                                                                                                            |
 
@@ -215,7 +215,7 @@ Ensuite, kea-admin crée toutes les tables dont Kea a besoin :
 
 | **Commande**                                              | **Explication**                                                                         |
 |-----------------------------------------------------------|-----------------------------------------------------------------------------------------|
-| sudo kea-admin db-init mysql -u kea -p 'Passer123' -n kea | Crée les tables dans la base kea. Le message final indique la version du schéma (19.0). |
+| sudo kea-admin db-init mysql -u kea -p '********' -n kea | Crée les tables dans la base kea. Le message final indique la version du schéma (19.0). |
 | sudo mariadb -e "SHOW TABLES;" kea                        | Liste les tables créées.                                                                |
 | sudo mariadb -e "DESCRIBE lease4;" kea                    | Montre la table lease4, qui contiendra les baux IPv4.                                   |
 
@@ -241,7 +241,7 @@ Il suffit de remplacer le bloc lease-database, qui pointait vers le fichier CSV,
 >
 > "user": "kea",
 >
-> "password": "Passer123",
+> "password": "********",
 >
 > "host": "127.0.0.1",
 >
